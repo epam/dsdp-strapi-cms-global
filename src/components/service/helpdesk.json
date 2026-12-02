@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_service_helpdesks",
+  "info": {
+    "displayName": "Helpdesk"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "phoneNote": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "email": {
+      "type": "string"
+    },
+    "workingHours": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "websiteLabel": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

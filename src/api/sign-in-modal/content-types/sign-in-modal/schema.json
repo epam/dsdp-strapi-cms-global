@@ -1,0 +1,106 @@
+{
+  "kind": "singleType",
+  "collectionName": "sign_in_modals",
+  "info": {
+    "singularName": "sign-in-modal",
+    "pluralName": "sign-in-modals",
+    "displayName": "Sign In Modal"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60,
+      "default": "Sign in to DRDP",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "intro": {
+      "type": "richtext",
+      "required": true,
+      "maxLength": 500,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "newUserHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60,
+      "default": "New here?",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "newUserDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120,
+      "default": "Request access to explore the platform.",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "newUserCta": {
+      "type": "component",
+      "component": "shared.cta-button",
+      "repeatable": false,
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "existingUserHeading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60,
+      "default": "Already have an account?",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "existingUserDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120,
+      "default": "Sign in below.",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "existingUserButtonLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 20,
+      "default": "SIGN IN",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    }
+  }
+}

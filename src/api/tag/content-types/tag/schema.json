@@ -1,0 +1,79 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tags",
+  "info": {
+    "singularName": "tag",
+    "pluralName": "tags",
+    "displayName": "Tag",
+    "description": "Tags with search synonyms; independent per locale"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true,
+      "unique": true,
+      "minLength": 3,
+      "maxLength": 25,
+      "regex": "[A-Za-z\\u00C7\\u00E7\\u018F\\u0259\\u011E\\u011F\\u0130\\u0131\\u00D6\\u00F6\\u015E\\u015F\\u00DC\\u00FC]"
+    },
+    "synonyms": {
+      "type": "component",
+      "component": "tag.synonym",
+      "repeatable": true,
+      "required": true,
+      "min": 1,
+      "max": 10,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "articles": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::article.article",
+      "mappedBy": "tags",
+      "pluginOptions": {
+        "content-manager": {
+          "visible": true
+        }
+      }
+    },
+    "guides": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::guide.guide",
+      "mappedBy": "tags",
+      "pluginOptions": {
+        "content-manager": {
+          "visible": true
+        }
+      }
+    },
+    "services": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::service.service",
+      "mappedBy": "tags",
+      "pluginOptions": {
+        "content-manager": {
+          "visible": true
+        }
+      }
+    }
+  }
+}

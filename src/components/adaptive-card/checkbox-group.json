@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_adaptive_card_checkbox_groups",
+  "info": {
+    "displayName": "CheckboxGroup"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Input.ChoiceSet",
+      "required": true
+    },
+    "style": {
+      "type": "string",
+      "default": "expanded",
+      "required": true
+    },
+    "isMultiSelect": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
+    "choices": {
+      "type": "component",
+      "component": "adaptive-card.choice",
+      "repeatable": true,
+      "required": true
+    },
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

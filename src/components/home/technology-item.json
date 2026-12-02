@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_home_technology_items",
+  "info": {
+    "displayName": "Technology item",
+    "icon": "code"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "simpleIcon": {
+      "type": "customField",
+      "customField": "plugin::simple-icons.icon",
+      "maxLength": 64
+    }
+  },
+  "config": {}
+}

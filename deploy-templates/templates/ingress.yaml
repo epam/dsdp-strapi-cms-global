@@ -1,0 +1,53 @@
+{{- if .Values.ingress.enabled -}}
+{{- $fullName := include "strapi-global.fullname" . -}}
+{{- range .Values.ingress.count }}
+---
+{{- $svcName := (default $fullName .serviceName ) }}
+{{- $svcPort := (default $.Values.service.port .servicePort ) }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ printf "%s-%s" $fullName .postfix }}
+  namespace: {{ $.Release.Namespace }}
+  labels:
+    {{- include "strapi-global.labels" $ | nindent 4 }}
+  {{- with .annotations }}
+  annotations:
+    {{- tpl (toYaml .) $ | nindent 4 }}
+  {{- end }}
+  {{- if and (eq $.Values.global.deploymentMode "production") $.Values.ingress.allowedIpList (eq .className "nginx") }}
+    nginx.ingress.kubernetes.io/whitelist-source-range: {{ $.Values.ingress.allowedIpList }}
+  {{- end }}
+spec:
+  ingressClassName: {{ .className }}
+  {{- if .tls }}
+  tls:
+    {{- range .tls }}
+    - hosts:
+        {{- range .hosts }}
+        - {{ . | quote }}
+        {{- end }}
+      secretName: {{ .secretName }}
+    {{- end }}
+  {{- end }}
+  rules:
+    {{- range .hosts }}
+    {{- if $.Values.ingress.host }}
+    - host: {{ tpl $.Values.ingress.host $ }}
+    {{- else }}
+    - host: {{ $fullName }}-{{ $.Release.Namespace }}.{{ $.Values.dnsWildcard }}
+    {{- end }}
+      http:
+        paths:
+          {{- range .paths }}
+          - path: {{ .path }}
+            pathType: {{ .pathType }}
+            backend:
+              service:
+                name: {{ $svcName }}
+                port:
+                  number: {{ $svcPort }}
+          {{- end }}
+    {{- end }}
+{{- end }}
+{{- end }}

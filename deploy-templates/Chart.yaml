@@ -1,0 +1,12 @@
+apiVersion: v2
+name: strapi-cms-global
+description: A Helm chart for deploying strapi-cms-global to Kubernetes
+type: application
+version: 0.1.0
+appVersion: 0.1.0
+
+home: https://github.com/epam/dsdp-strapi-cms-global
+sources:
+  - https://github.com/epam/dsdp-strapi-cms-global
+maintainers:
+  - name: DEV Team

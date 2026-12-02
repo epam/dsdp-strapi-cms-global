@@ -1,0 +1,51 @@
+{
+  "collectionName": "components_adaptive_card_text_blocks",
+  "info": {
+    "displayName": "TextBlock"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "TextBlock",
+      "required": true,
+      "unique": false
+    },
+    "text": {
+      "type": "richtext"
+    },
+    "maxLines": {
+      "type": "integer"
+    },
+    "horizontalAlignment": {
+      "type": "enumeration",
+      "default": "Left",
+      "enum": [
+        "Left",
+        "Center",
+        "Right"
+      ]
+    },
+    "size": {
+      "type": "enumeration",
+      "default": "Default",
+      "enum": [
+        "Small",
+        "Default",
+        "Medium",
+        "Large",
+        "ExtraLarge"
+      ]
+    },
+    "weight": {
+      "type": "enumeration",
+      "default": "Default",
+      "enum": [
+        "Lighter",
+        "Default",
+        "Bolder"
+      ]
+    }
+  },
+  "config": {}
+}

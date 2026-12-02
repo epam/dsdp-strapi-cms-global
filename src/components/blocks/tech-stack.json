@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocks_tech_stacks",
+  "info": {
+    "displayName": "Tech stack (categories)",
+    "icon": "code"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "component",
+      "component": "home.technology-category",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    }
+  },
+  "config": {}
+}

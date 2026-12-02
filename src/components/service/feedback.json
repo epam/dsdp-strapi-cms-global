@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_service_feedbacks",
+  "info": {
+    "displayName": "Feedback"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

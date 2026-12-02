@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_guide_cta_blocks",
+  "info": {
+    "displayName": "CTA Block",
+    "icon": "cursor"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Take the next step"
+    },
+    "description": {
+      "type": "text",
+      "default": "Use the official service page to submit your application quickly and securely."
+    },
+    "buttonLabel": {
+      "type": "string",
+      "default": "Go to the service"
+    },
+    "service": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::service.service",
+      "required": true
+    }
+  }
+}

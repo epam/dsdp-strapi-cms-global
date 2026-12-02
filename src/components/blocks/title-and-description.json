@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_blocks_title_and_descriptions",
+  "info": {
+    "displayName": "Title and description"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    }
+  },
+  "config": {}
+}

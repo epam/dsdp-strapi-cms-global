@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_adaptive_card_input_textareas",
+  "info": {
+    "displayName": "InputTextarea"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Input.Text",
+      "required": true
+    },
+    "style": {
+      "type": "string",
+      "default": "Text",
+      "required": true
+    },
+    "isMultiline": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
+    "isRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

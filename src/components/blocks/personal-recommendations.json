@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_blocks_personal_recommendations",
+  "info": {
+    "displayName": "Personal recommendations"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Personal recommendations",
+      "unique": true
+    },
+    "description": {
+      "type": "text",
+      "unique": true
+    },
+    "action": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,76 @@
+{
+  "kind": "singleType",
+  "collectionName": "my_data",
+  "info": {
+    "singularName": "my-data",
+    "pluralName": "my-datas",
+    "displayName": "My Data"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "description": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "availableInformationSection": {
+      "type": "component",
+      "component": "service.benefits-section",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "dataProviders": {
+      "type": "component",
+      "component": "my-data.data-providers",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "feedbackSection": {
+      "type": "component",
+      "component": "service.feedback",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "sidebar": {
+      "type": "component",
+      "component": "my-data.sidebar",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    }
+  }
+}

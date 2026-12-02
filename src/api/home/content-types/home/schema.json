@@ -1,0 +1,40 @@
+{
+  "kind": "singleType",
+  "collectionName": "homes",
+  "info": {
+    "singularName": "home",
+    "pluralName": "homes",
+    "displayName": "Home"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "blocks": {
+      "type": "dynamiczone",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "components": [
+        "blocks.hero",
+        "blocks.demo-steps",
+        "blocks.title-and-description",
+        "blocks.banner",
+        "blocks.product-illustration",
+        "blocks.capabilities",
+        "blocks.use-cases",
+        "service.faq",
+        "blocks.tech-stack"
+      ],
+      "required": true,
+      "min": 3
+    }
+  }
+}

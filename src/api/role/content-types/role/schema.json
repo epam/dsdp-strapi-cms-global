@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "roles",
+  "info": {
+    "singularName": "role",
+    "pluralName": "roles",
+    "displayName": "Service Roles",
+    "description": "Fixed catalog of the roles a service can be restricted to. Content Managers pick from it on the Service `roles` field; the catalog itself is not editable."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "role": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "services": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::service.service",
+      "mappedBy": "roles"
+    }
+  }
+}

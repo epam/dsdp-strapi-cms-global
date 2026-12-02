@@ -1,0 +1,23 @@
+{{- $vaultKey := printf "%s/%s" .Release.Namespace "strapi/jwt-tokens" }}
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: strapi-global-jwt-tokens
+  namespace: {{ .Release.Namespace }}
+spec:
+  refreshInterval: 30m
+  secretStoreRef:
+    kind: {{ .Values.eso.secretStore.kind }}
+    name: {{ .Values.eso.secretStore.name }}-{{ .Values.clusterName }}
+  target:
+    name: strapi-global-jwt-tokens
+    creationPolicy: Owner
+  data:
+    - secretKey: adminJwtSecret
+      remoteRef:
+        key: {{ $vaultKey }}
+        property: adminJwtSecret
+    - secretKey: jwtSecret
+      remoteRef:
+        key: {{ $vaultKey }}
+        property: jwtSecret

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_tag_synonyms",
+  "info": {
+    "displayName": "Synonym",
+    "icon": "hashtag"
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "string",
+      "required": true,
+      "minLength": 3,
+      "maxLength": 25,
+      "regex": "[A-Za-z\\u00C7\\u00E7\\u018F\\u0259\\u011E\\u011F\\u0130\\u0131\\u00D6\\u00F6\\u015E\\u015F\\u00DC\\u00FC]"
+    }
+  },
+  "config": {}
+}

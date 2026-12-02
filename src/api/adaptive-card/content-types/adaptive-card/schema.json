@@ -1,0 +1,64 @@
+{
+  "kind": "collectionType",
+  "collectionName": "adaptive_cards",
+  "info": {
+    "singularName": "adaptive-card",
+    "pluralName": "adaptive-cards",
+    "displayName": "AdaptiveCard"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "uid",
+      "required": true
+    },
+    "fromUser": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "username": {
+      "type": "string",
+      "required": true
+    },
+    "date": {
+      "type": "datetime",
+      "required": true
+    },
+    "body": {
+      "type": "dynamiczone",
+      "components": [
+        "adaptive-card.text-block",
+        "adaptive-card.radio-group",
+        "adaptive-card.dropdown",
+        "adaptive-card.checkbox-group",
+        "adaptive-card.progress-bar",
+        "adaptive-card.input-textarea",
+        "adaptive-card.input-text",
+        "adaptive-card.input-tel",
+        "adaptive-card.input-email",
+        "adaptive-card.file",
+        "adaptive-card.alert",
+        "adaptive-card.input-time",
+        "adaptive-card.input-rating",
+        "adaptive-card.input-date",
+        "adaptive-card.input-date-time",
+        "adaptive-card.input-file",
+        "adaptive-card.input-number"
+      ],
+      "required": true
+    },
+    "actions": {
+      "type": "component",
+      "component": "adaptive-card.action",
+      "repeatable": true
+    },
+    "metaInfo": {
+      "type": "json",
+      "required": false
+    }
+  }
+}

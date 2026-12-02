@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_blocks_capabilities",
+  "info": {
+    "displayName": "Capabilities",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "component",
+      "component": "home.capability-card",
+      "repeatable": true,
+      "required": true,
+      "min": 4
+    },
+    "closingStatement": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "component": "shared.action",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

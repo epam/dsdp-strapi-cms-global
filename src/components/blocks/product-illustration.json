@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocks_product_illustrations",
+  "info": {
+    "displayName": "Product Illustration",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  },
+  "config": {}
+}

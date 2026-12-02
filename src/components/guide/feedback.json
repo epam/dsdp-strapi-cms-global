@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_guide_feedbacks",
+  "info": {
+    "displayName": "Feedback",
+    "icon": "message"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    }
+  }
+}

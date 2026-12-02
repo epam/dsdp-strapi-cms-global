@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_shared_searches",
+  "info": {
+    "displayName": "Search",
+    "icon": "search"
+  },
+  "options": {},
+  "attributes": {
+    "placeholderText": {
+      "type": "string",
+      "default": "Search"
+    },
+    "searchButton": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

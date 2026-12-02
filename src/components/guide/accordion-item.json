@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_guide_accordion_items",
+  "info": {
+    "displayName": "Accordion Item",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "content": {
+      "type": "richtext"
+    }
+  }
+}

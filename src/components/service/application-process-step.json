@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_service_application_process_steps",
+  "info": {
+    "displayName": "Application Process Step"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 150
+    },
+    "details": {
+      "type": "richtext"
+    }
+  },
+  "config": {}
+}

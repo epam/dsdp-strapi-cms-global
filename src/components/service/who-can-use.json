@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_service_who_can_uses",
+  "info": {
+    "displayName": "Who Can Use"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "targetAudienceTitle": {
+      "type": "string"
+    },
+    "targetAudience": {
+      "type": "component",
+      "component": "shared.text-option",
+      "repeatable": true,
+      "required": true,
+      "min": 1,
+      "max": 10
+    },
+    "eligibilityTitle": {
+      "type": "string"
+    },
+    "eligibilityRequirements": {
+      "type": "component",
+      "component": "shared.text-option",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

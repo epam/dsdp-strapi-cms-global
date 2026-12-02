@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_home_populars",
+  "info": {
+    "displayName": "Popular"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Popular",
+      "required": true,
+      "unique": true
+    },
+    "services": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service.service"
+    },
+    "personalRecommendations": {
+      "type": "component",
+      "component": "blocks.personal-recommendations",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

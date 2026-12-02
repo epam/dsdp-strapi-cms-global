@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_blocks_use_cases",
+  "info": {
+    "displayName": "Use cases",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "component": "home.use-case",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    },
+    "cta": {
+      "type": "component",
+      "component": "shared.action",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

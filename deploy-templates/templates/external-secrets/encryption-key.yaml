@@ -1,0 +1,19 @@
+{{- $vaultKey := printf "%s/%s" .Release.Namespace "strapi/encryption-key" }}
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: strapi-global-encryption-key
+  namespace: {{ .Release.Namespace }}
+spec:
+  refreshInterval: 30m
+  secretStoreRef:
+    kind: {{ .Values.eso.secretStore.kind }}
+    name: {{ .Values.eso.secretStore.name }}-{{ .Values.clusterName }}
+  target:
+    name: strapi-global-encryption-key
+    creationPolicy: Owner
+  data:
+    - secretKey: key
+      remoteRef:
+        key: {{ $vaultKey }}
+        property: key

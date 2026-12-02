@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_about_phases_sections",
+  "info": {
+    "displayName": "Phases Section",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "hint": {
+      "type": "richtext"
+    },
+    "phases": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.phase"
+    }
+  }
+}

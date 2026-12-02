@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_about_value_cards",
+  "info": {
+    "displayName": "Value Card",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    }
+  }
+}

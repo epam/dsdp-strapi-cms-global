@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_guide_recommendation_cards",
+  "info": {
+    "displayName": "Recommendation Card",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "link": {
+      "type": "string"
+    }
+  }
+}

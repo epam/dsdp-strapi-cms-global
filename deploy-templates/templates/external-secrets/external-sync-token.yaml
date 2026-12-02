@@ -1,0 +1,21 @@
+{{- if .Values.externalSync.enabled }}
+{{- $vaultKey := printf "%s/%s" .Release.Namespace "strapi-global/external-sync-token" }}
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: {{ .Values.externalSync.secretName }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  refreshInterval: 30m
+  secretStoreRef:
+    kind: {{ .Values.eso.secretStore.kind }}
+    name: {{ .Values.eso.secretStore.name }}-{{ .Values.clusterName }}
+  target:
+    name: {{ .Values.externalSync.secretName }}
+    creationPolicy: Owner
+  data:
+    - secretKey: token
+      remoteRef:
+        key: {{ $vaultKey }}
+        property: token
+{{- end }}

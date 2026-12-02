@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_adaptive_card_input_dates",
+  "info": {
+    "displayName": "InputDate"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Input.Date",
+      "required": true
+    },
+    "isRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "YYYY-MM-DD"
+    },
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string",
+      "regex": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    }
+  },
+  "config": {}
+}

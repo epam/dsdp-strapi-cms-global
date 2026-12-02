@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_about_values_sections",
+  "info": {
+    "displayName": "Values Section",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "hint": {
+      "type": "richtext"
+    },
+    "valueCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.value-card"
+    }
+  }
+}

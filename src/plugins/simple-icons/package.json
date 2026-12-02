@@ -1,0 +1,11 @@
+{
+  "name": "strapi-plugin-simple-icons",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom field for picking a brand icon from the Simple Icons set by its slug.",
+  "strapi": {
+    "kind": "plugin",
+    "name": "simple-icons",
+    "displayName": "Simple Icons"
+  }
+}

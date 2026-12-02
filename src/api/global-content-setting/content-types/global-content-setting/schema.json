@@ -1,0 +1,40 @@
+{
+  "kind": "singleType",
+  "collectionName": "global_content_settings",
+  "info": {
+    "singularName": "global-content-setting",
+    "pluralName": "global-content-settings",
+    "displayName": "Global Content Settings"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "featuredArticle": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::article.article",
+      "description": "Article highlighted in the homepage news section"
+    },
+    "featuredGuide": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::guide.guide",
+      "description": "Guide highlighted in the homepage guides section"
+    },
+    "defaultCategoryImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "defaultServiceImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "defaultProviderImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

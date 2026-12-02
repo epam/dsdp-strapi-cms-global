@@ -1,0 +1,95 @@
+{
+  "kind": "singleType",
+  "collectionName": "ai_chats",
+  "info": {
+    "singularName": "ai-chat",
+    "pluralName": "ai-chats",
+    "displayName": "AI Chat"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 30,
+      "default": "Alt",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "launcherLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 20,
+      "default": "Ask AI",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "guestMessage": {
+      "type": "richtext",
+      "required": true,
+      "maxLength": 500,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "emptyTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60,
+      "default": "How can I help?",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "emptyDescription": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160,
+      "default": "Ask a question or describe a task, and I will take it from there.",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "placeholder": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60,
+      "default": "Ask anything...",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "guestPlaceholder": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60,
+      "default": "Sign in to chat with the assistant",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    }
+  }
+}

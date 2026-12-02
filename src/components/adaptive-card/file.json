@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_adaptive_card_files",
+  "info": {
+    "displayName": "File"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Component",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "default": "graph.microsoft.com/file",
+      "required": true
+    },
+    "properties": {
+      "type": "component",
+      "component": "adaptive-card.file-properties",
+      "repeatable": false,
+      "required": true
+    }
+  },
+  "config": {}
+}

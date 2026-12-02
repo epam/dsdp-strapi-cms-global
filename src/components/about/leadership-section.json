@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_about_leadership_sections",
+  "info": {
+    "displayName": "Leadership Section",
+    "icon": "team"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "previousLabel": {
+      "type": "string"
+    },
+    "nextLabel": {
+      "type": "string"
+    },
+    "leaders": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.leader"
+    }
+  }
+}

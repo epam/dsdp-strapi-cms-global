@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_service_apply_buttons",
+  "info": {
+    "displayName": "Apply Button",
+    "description": "Configuration for the Apply Now button with label and external URL"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "externalUrl": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

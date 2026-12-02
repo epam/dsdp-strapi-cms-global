@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_blocks_populars",
+  "info": {
+    "displayName": "Popular (deprecated)",
+    "description": "Replaced by Demo steps. Kept only until the popular-to-demo-steps migration has run everywhere."
+  },
+  "options": {},
+  "attributes": {
+    "header": {
+      "type": "component",
+      "component": "shared.block-header",
+      "repeatable": false,
+      "required": true
+    },
+    "services": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service.service",
+      "required": true
+    }
+  },
+  "config": {}
+}

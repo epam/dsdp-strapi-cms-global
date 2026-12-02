@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_adaptive_card_progress_bars",
+  "info": {
+    "displayName": "ProgressBar"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "ProgressBar",
+      "required": true
+    },
+    "value": {
+      "type": "integer",
+      "required": true
+    },
+    "max": {
+      "type": "integer",
+      "default": 100
+    }
+  },
+  "config": {}
+}

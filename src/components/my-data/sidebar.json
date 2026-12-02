@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_my_data_sidebars",
+  "info": { "displayName": "My Data Sidebar" },
+  "options": {},
+  "attributes": {
+    "ctaButton": { "type": "string" },
+    "ctaButtonDescription": { "type": "string" }
+  }
+}

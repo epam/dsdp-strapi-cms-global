@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_adaptive_card_input_files",
+  "info": {
+    "displayName": "InputFile"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Input.File",
+      "required": true
+    },
+    "isRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "accept": {
+      "type": "string"
+    },
+    "isMultiple": {
+      "type": "boolean",
+      "default": false
+    },
+    "maxSizeBytes": {
+      "type": "biginteger"
+    },
+    "value": {
+      "type": "component",
+      "component": "adaptive-card.file-properties",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

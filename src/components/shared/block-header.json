@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_block_headers",
+  "info": {
+    "displayName": "Block header"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "action": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

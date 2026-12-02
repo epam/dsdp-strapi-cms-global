@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_adaptive_card_input_ratings",
+  "info": {
+    "displayName": "InputRating",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Input.Rating",
+      "required": true
+    },
+    "isRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "integer",
+      "min": 1,
+      "max": 5
+    }
+  },
+  "config": {}
+}

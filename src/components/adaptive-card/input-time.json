@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_adaptive_card_input_times",
+  "info": {
+    "displayName": "InputTime"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Input.Time",
+      "required": true
+    },
+    "isRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "HH:MM"
+    },
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "time"
+    }
+  },
+  "config": {}
+}

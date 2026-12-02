@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_home_demo_steps",
+  "info": {
+    "displayName": "Demo step",
+    "icon": "arrowRight"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "action": {
+      "type": "component",
+      "component": "shared.action",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

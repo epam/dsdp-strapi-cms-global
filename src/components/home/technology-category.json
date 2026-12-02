@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_home_technology_categories",
+  "info": {
+    "displayName": "Technology category",
+    "icon": "folder"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "component": "home.technology-item",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    }
+  },
+  "config": {}
+}

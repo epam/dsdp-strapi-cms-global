@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_adaptive_card_input_date_times",
+  "info": {
+    "displayName": "InputDateTime"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Container",
+      "required": true
+    },
+    "items": {
+      "type": "json",
+      "required": true
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,187 @@
+global:
+  deploymentMode: "production"
+  deploymentStrategy: "RollingUpdate"
+  imageRegistry: ""
+  imagePullSecrets: []
+
+affinity: {}
+
+automountServiceAccountToken: true
+
+cdn:
+  publicBaseUrl: "https://cdn.example.com"
+
+clusterName: dev
+
+certificate:
+  postgres:
+    enabled: false
+  issuerName: ""
+
+container:
+  extraEnvVars: ""
+  extraVolumes: ""
+  extraVolumeMounts: ""
+  livenessProbe: |
+    initialDelaySeconds: 30
+    tcpSocket:
+      port: http
+  port: 1337
+  readinessProbe: |
+    initialDelaySeconds: 20
+    tcpSocket:
+      port: http
+  resources: {}
+  securityContext: {}
+  # strapi develop (global.deploymentMode: development) recompiles the admin panel on every
+  # boot (~60-90s); without a startupProbe the liveness/readiness probes below can kill the
+  # container mid-boot, causing a crash-loop. periodSeconds * failureThreshold gives ~190s
+  # of grace before liveness/readiness take over.
+  startupProbe: |
+    tcpSocket:
+      port: http
+    periodSeconds: 10
+    failureThreshold: 18
+
+dbchecker:
+  image:
+    pullPolicy: IfNotPresent
+    repository: busybox
+    tag: 1.32
+  securityContext:
+    allowPrivilegeEscalation: false
+    runAsGroup: 1000
+    runAsNonRoot: true
+    runAsUser: 1000
+
+postgres:
+  database: "strapi"
+  databaseOverride: ""  # If name not <.Values.clusterName>-<.Release.Namespace>-<.Values.postgres.database>
+  integrationSecretName: "postgresql-connection-details"
+  appSecretName: "postgresql-app-secrets"
+  appSecretUserKey: "strapiRoleName"
+  appSecretPasswordKey: "strapiRolePass"
+  ssl:
+    enabled: false
+    # Full mTLS (client certificate, key, and CA). See config/database.ts.
+    # The cert/key/CA files are expected to be mounted via container.extraVolumes at
+    # the paths given by DATABASE_SSL_KEY_PATH/DATABASE_SSL_CERT_PATH/DATABASE_SSL_CA_PATH.
+    caSecretKey: cacert
+  # optional parameters if secret does not include connection parameters
+  host: ""
+  port: ""
+
+dnsPolicy: ClusterFirst
+
+dnsWildcard: example.com
+
+eso:
+  secretStore:
+    kind: ClusterSecretStore
+    name: vault
+
+fullnameOverride: ""
+
+image:
+  pullPolicy: IfNotPresent
+  pullSecrets:
+    - regcred
+  repository: strapi-cms-global
+  tag: latest
+  digest: ""
+
+ingress:
+  host: ""
+  allowedIpList: ""
+  count:
+    - annotations:
+        konghq.com/preserve-host: 'false'
+        konghq.com/protocols: 'http,https'
+        konghq.com/strip-path: 'true'
+      className: "kong-admin-tools"
+      hosts:
+        - paths:
+            - path: /
+              pathType: ImplementationSpecific
+      postfix: "proxy"
+      tls: []
+    - className: "nginx"
+      annotations:
+        nginx.ingress.kubernetes.io/backend-protocol: HTTPS
+        nginx.ingress.kubernetes.io/proxy-ssl-verify: 'on'
+        nginx.ingress.kubernetes.io/proxy-ssl-secret: '{{ .Release.Namespace }}/istio-gateway-tls'
+        nginx.ingress.kubernetes.io/proxy-ssl-name: 'istio-ingressgateway.{{ .Release.Namespace }}.svc.cluster.local'
+      hosts:
+        - paths:
+            - path: /
+              pathType: ImplementationSpecific
+      postfix: "default"
+      serviceName: "istio-ingressgateway"
+      servicePort: 443
+      tls: []
+  enabled: true
+
+extraInitContainers: ""
+
+locales:
+  supported:
+    - en
+    - fr
+  default: en
+
+externalSync:
+  enabled: false
+  secretName: "strapi-global-external-sync-token"
+
+nameOverride: ""
+
+nodeSelector: {}
+
+podAnnotations: {}
+
+podSecurityContext:
+  fsGroup: 1000
+
+portalUrl: "https://portal.example.com"
+
+replicas: 1
+
+s3:
+  bucket: "media-uploads"
+  bucketSecretName: "media-uploads"
+  url: "https://minio.example.com:9000"
+  certificateAuthority:
+    private: false
+    secret:
+      name: ""
+      key: ""
+      mountPath: /etc/x509/s3
+
+schedulerName: default-scheduler
+
+service:
+  port: 1337
+  type: ClusterIP
+
+serviceAccount:
+  annotations: {}
+  create: true
+  name: ""
+
+serviceMonitor:
+  enabled: false
+  interval: 15s
+  port: 9000
+  scrapePath: /metrics
+
+# Live search indexing (document-service middleware -> search-service webhook).
+# The token secret must exist in the namespace when enabled.
+searchIndexer:
+  enabled: false
+  secretName: "strapi-search-webhook-token"
+  webhookUrl: "http://search-service:8080/_webhook/strapi"
+  timeoutMs: 5000
+
+terminationGracePeriodSeconds: 30
+
+tolerations: []

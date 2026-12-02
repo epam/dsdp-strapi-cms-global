@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_guide_transcript_items",
+  "info": {
+    "displayName": "Transcript Item",
+    "icon": "message"
+  },
+  "options": {},
+  "attributes": {
+    "timestamp": {
+      "type": "string"
+    },
+    "speaker": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    }
+  }
+}

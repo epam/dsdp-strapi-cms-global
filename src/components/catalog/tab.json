@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_catalog_tabs",
+  "info": {
+    "displayName": "Tab",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "business-event",
+        "provider",
+        "category"
+      ],
+      "required": true
+    }
+  }
+}

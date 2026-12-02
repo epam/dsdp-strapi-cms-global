@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_adaptive_card_input_numbers",
+  "info": {
+    "displayName": "InputNumber"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Input.Number",
+      "required": true
+    },
+    "isRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "min": {
+      "type": "integer",
+      "default": 0
+    },
+    "max": {
+      "type": "integer"
+    },
+    "value": {
+      "type": "decimal"
+    }
+  },
+  "config": {}
+}

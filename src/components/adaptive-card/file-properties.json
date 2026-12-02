@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_adaptive_card_file_properties",
+  "info": {
+    "displayName": "FileProperties"
+  },
+  "options": {},
+  "attributes": {
+    "extension": {
+      "type": "string",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "size": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "config": {}
+}

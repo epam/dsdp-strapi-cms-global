@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_about_scores",
+  "info": {
+    "displayName": "Score",
+    "icon": "chart-bar"
+  },
+  "options": {},
+  "attributes": {
+    "scoreName": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string",
+      "maxLength": 8
+    }
+  }
+}

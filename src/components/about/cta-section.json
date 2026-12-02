@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_about_cta_sections",
+  "info": {
+    "displayName": "CTA Section",
+    "icon": "cursor"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "button": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.action"
+    }
+  }
+}

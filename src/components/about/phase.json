@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_about_phases",
+  "info": {
+    "displayName": "Phase",
+    "icon": "play"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "richtext"
+    }
+  }
+}

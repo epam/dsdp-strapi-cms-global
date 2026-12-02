@@ -1,0 +1,72 @@
+{
+  "collectionName": "components_adaptive_card_actions",
+  "info": {
+    "displayName": "Action"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "required": true,
+      "default": "Action.Execute",
+      "enum": [
+        "Action.Execute",
+        "Action.InsertImage",
+        "Action.OpenUrl",
+        "Action.OpenUrlDialog",
+        "Action.Popover",
+        "Action.ResetInputs",
+        "Action.ShowCard",
+        "Action.Submit",
+        "Action.ToggleVisibility"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "unique": false
+    },
+    "event": {
+      "type": "string",
+      "required": true,
+      "unique": false,
+      "regex": "^\\w+$"
+    },
+    "isEnabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "mode": {
+      "type": "enumeration",
+      "default": "primary",
+      "enum": [
+        "primary",
+        "secondary"
+      ]
+    },
+    "style": {
+      "type": "enumeration",
+      "default": "default",
+      "enum": [
+        "default",
+        "positive",
+        "destructive"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "type"
+            },
+            "Action.OpenUrl"
+          ]
+        }
+      },
+      "regex": "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$"
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "strapi-global.localesConfigMapName" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "strapi-global.labels" . | nindent 4 }}
+data:
+  SUPPORTED_LOCALES: {{ .Values.locales.supported | join "," | quote }}
+  DEFAULT_LOCALE: {{ .Values.locales.default | quote }}

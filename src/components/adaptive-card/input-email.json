@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_adaptive_card_input_emails",
+  "info": {
+    "displayName": "InputEmail"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Input.Text",
+      "required": true
+    },
+    "style": {
+      "type": "string",
+      "default": "Email",
+      "required": true
+    },
+    "isRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "regex": {
+      "type": "string",
+      "default": "^[^@]+@[^@]+\\.[^@]+$"
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

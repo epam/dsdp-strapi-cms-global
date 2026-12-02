@@ -1,0 +1,57 @@
+{
+  "kind": "singleType",
+  "collectionName": "service_catalogs",
+  "info": {
+    "singularName": "service-catalog",
+    "pluralName": "service-catalogs",
+    "displayName": "Service Catalog"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "seeEventServicesCaption": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "availableServicesCaption": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "tabs": {
+      "type": "component",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "component": "catalog.tab",
+      "repeatable": true,
+      "required": true,
+      "min": 3,
+      "max": 3
+    },
+  }
+}

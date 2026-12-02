@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_home_use_cases",
+  "info": {
+    "displayName": "Use case",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

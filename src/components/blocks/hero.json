@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_blocks_heroes",
+  "info": {
+    "displayName": "Intro",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "media",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "cta": {
+      "type": "component",
+      "component": "shared.action",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

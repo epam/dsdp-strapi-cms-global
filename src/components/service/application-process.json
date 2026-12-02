@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_service_application_processes",
+  "info": {
+    "displayName": "Application Process"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Application Process"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "steps": {
+      "type": "component",
+      "component": "service.application-process-step",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,280 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "strapi-global.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    reloader.stakater.com/auto: "true"
+  labels:
+    {{- include "strapi-global.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      {{- include "strapi-global.selectorLabels" . | nindent 6 }}
+  strategy:
+    type: {{ .Values.global.deploymentStrategy | default "RollingUpdate" }}
+  template:
+    metadata:
+      annotations:
+        {{- range $key, $value := .Values.podAnnotations }}
+        {{ $key }}: {{ $value | quote }}
+        {{- end }}
+      labels:
+        {{- include "strapi-global.labels" . | nindent 8 }}
+    spec:
+      serviceAccountName: {{ include "strapi-global.serviceAccountName" . }}
+      {{- if .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- range .Values.global.imagePullSecrets }}
+        - name: {{ . }}
+        {{- end }}
+      {{- else if .Values.image.pullSecrets }}
+      imagePullSecrets:
+        {{- range .Values.image.pullSecrets }}
+        - name: {{ . }}
+        {{- end }}
+      {{- end }}
+      automountServiceAccountToken: {{ .Values.automountServiceAccountToken }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      schedulerName: {{ .Values.schedulerName }}
+      {{- with .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      dnsPolicy: {{ .Values.dnsPolicy }}
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
+      initContainers:
+        - name: dbchecker
+          image: "{{ .Values.global.imageRegistry | default "docker.io" }}/{{ .Values.dbchecker.image.repository }}:{{ .Values.dbchecker.image.tag }}"
+          imagePullPolicy: {{ .Values.dbchecker.image.pullPolicy }}
+          securityContext:
+            {{- toYaml .Values.dbchecker.securityContext | nindent 12 }}
+          command:
+            - sh
+            - -c
+            - |
+              echo 'Waiting for Database to become ready...'
+
+              # Ensure environment variables are set
+              if [ -z "$PGHOST" ] || [ -z "$PGPORT" ]; then
+                echo "ERROR: PGHOST or PGPORT are not set properly."
+                exit 1
+              fi
+
+              until printf "." && nc -z -w 2 "$PGHOST" "$PGPORT"; do
+                  sleep 2;
+              done;
+
+              echo 'Database OK ✓'
+          resources:
+            {{- toYaml .Values.dbchecker.resources | nindent 12 }}
+          env:
+            - name: PGHOST
+              {{- if .Values.postgres.host }}
+              value: {{ .Values.postgres.host }}
+              {{- else }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postgres.integrationSecretName }}
+                  key: address
+              {{- end }}
+            - name: PGPORT
+              {{- if .Values.postgres.port }}
+              value: {{ .Values.postgres.port | squote }}
+              {{- else }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postgres.integrationSecretName }}
+                  key: port
+              {{- end }}
+      {{- with .Values.extraInitContainers }}
+        {{- tpl . $ | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ include "strapi-global.name" . }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}{{ if .Values.image.digest }}@{{ .Values.image.digest }}{{ end }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- with .Values.container.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if eq .Values.global.deploymentMode "development" }}
+          command: ["node"]
+          args: ["node_modules/@strapi/strapi/bin/strapi.js", "develop"]
+          {{- end }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "strapi-global.localesConfigMapName" . }}
+          env:
+          {{- with .Values.container.extraEnvVars }}
+            {{- tpl . $ | nindent 12 }}
+          {{- end }}
+          {{- if .Values.postgres.ssl.enabled }}
+            - name: DATABASE_SSL
+              value: "true"
+            - name: DATABASE_SSL_CA
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postgres.integrationSecretName }}
+                  key: {{ .Values.postgres.ssl.caSecretKey }}
+          {{- end }}
+            - name: PORT
+              value: {{ .Values.container.port | quote }}
+            - name: NODE_ENV
+              value: {{ .Values.global.deploymentMode | quote }}
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: strapi-global-jwt-tokens
+                  key: jwtSecret
+            - name: ADMIN_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: strapi-global-jwt-tokens
+                  key: adminJwtSecret
+            - name: ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: strapi-global-encryption-key
+                  key: key
+            - name: APP_KEYS
+              valueFrom:
+                secretKeyRef:
+                  name: strapi-global-app-keys
+                  key: keys
+            - name: API_TOKEN_SALT
+              valueFrom:
+                secretKeyRef:
+                  name: strapi-global-api-token-salt
+                  key: token
+            - name: TRANSFER_TOKEN_SALT
+              valueFrom:
+                secretKeyRef:
+                  name: strapi-global-api-token-salt
+                  key: transferToken
+            - name: DATABASE_CLIENT
+              value: "postgres"
+            - name: DATABASE_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postgres.integrationSecretName }}
+                  key: address
+            - name: DATABASE_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postgres.integrationSecretName }}
+                  key: port
+            - name: DATABASE_NAME
+              value: {{ include "strapi-global.databaseName" . }}
+            - name: DATABASE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postgres.appSecretName }}
+                  key: {{ .Values.postgres.appSecretUserKey }}
+            - name: DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postgres.appSecretName }}
+                  key: {{ .Values.postgres.appSecretPasswordKey }}
+            - name: S3_BUCKET
+              value: {{ include "strapi-global.bucketName" . }}
+            - name: S3_ENDPOINT
+              value: "{{ .Values.s3.url }}"
+            - name: S3_REGION
+              value: {{ .Values.s3.region | default "us-east-1" }}
+            - name: S3_PUBLIC_BASE_URL
+              value: {{ include "strapi-global.publicBaseUrl" . }}
+            - name: S3_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.s3.bucketSecretName }}
+                  key: AWS_ACCESS_KEY_ID
+            - name: S3_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.s3.bucketSecretName }}
+                  key: AWS_SECRET_ACCESS_KEY
+            - name: CLIENT_URL
+              value: {{ .Values.portalUrl | quote }}
+            {{- if .Values.searchIndexer.enabled }}
+            - name: SEARCH_INDEX_EVENTS_ENABLED
+              value: "true"
+            - name: SEARCH_WEBHOOK_URL
+              value: {{ .Values.searchIndexer.webhookUrl | quote }}
+            - name: SEARCH_WEBHOOK_TIMEOUT_MS
+              value: {{ .Values.searchIndexer.timeoutMs | quote }}
+            - name: SEARCH_WEBHOOK_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.searchIndexer.secretName }}
+                  key: token
+            {{- end }}
+            {{- if .Values.externalSync.enabled }}
+            - name: EXTERNAL_SYNC_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.externalSync.secretName }}
+                  key: token
+            {{- end }}
+            {{- if .Values.s3.certificateAuthority.private }}
+            - name: NODE_EXTRA_CA_CERTS
+              value: {{ .Values.s3.certificateAuthority.secret.mountPath }}/ca.crt
+            {{- end }}
+          {{- with .Values.container.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.container.port }}
+              protocol: TCP
+            - name: metrics
+              containerPort: 9000
+              protocol: TCP
+          {{- with .Values.container.startupProbe }}
+          startupProbe:
+            {{- tpl . $ | nindent 12 }}
+          {{- end }}
+          {{- with .Values.container.livenessProbe }}
+          livenessProbe:
+            {{- tpl . $ | nindent 12 }}
+          {{- end }}
+          {{- with .Values.container.readinessProbe }}
+          readinessProbe:
+            {{- tpl . $ | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+          {{- with .Values.container.extraVolumeMounts }}
+            {{- tpl . $ | nindent 12 }}
+          {{- end }}
+            {{- if .Values.s3.certificateAuthority.private }}
+            - name: s3-cert
+              mountPath: {{ .Values.s3.certificateAuthority.secret.mountPath }}
+              readOnly: true
+            {{- end }}
+      {{- if (or .Values.container.extraVolumes .Values.s3.certificateAuthority.private) }}
+      volumes:
+      {{- with .Values.container.extraVolumes }}
+        {{- tpl . $ | nindent 8 }}
+      {{- end }}
+        {{- if .Values.s3.certificateAuthority.private }}
+        - name: s3-cert
+          secret:
+            secretName: {{ .Values.s3.certificateAuthority.secret.name }}
+            items:
+              - key: {{ .Values.s3.certificateAuthority.secret.key }}
+                path: ca.crt
+        {{- end }}
+      {{- end }}

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_buttons",
+  "info": {
+    "displayName": "Button"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": false,
+      "unique": false
+    },
+    "action": {
+      "type": "string",
+      "unique": true
+    }
+  },
+  "config": {}
+}

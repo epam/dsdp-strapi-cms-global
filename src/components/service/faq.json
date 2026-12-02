@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_service_faqs",
+  "info": {
+    "displayName": "faq"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "FAQ"
+    },
+    "description": {
+      "type": "text"
+    },
+    "questions": {
+      "type": "component",
+      "component": "shared.title-and-description",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

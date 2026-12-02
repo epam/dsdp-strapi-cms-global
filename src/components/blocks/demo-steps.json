@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_blocks_demo_steps",
+  "info": {
+    "displayName": "Demo steps",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "header": {
+      "type": "component",
+      "component": "shared.block-header",
+      "repeatable": false,
+      "required": true
+    },
+    "steps": {
+      "type": "component",
+      "component": "home.demo-step",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    }
+  },
+  "config": {}
+}

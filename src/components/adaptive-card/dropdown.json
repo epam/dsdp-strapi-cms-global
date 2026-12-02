@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_adaptive_card_dropdowns",
+  "info": {
+    "displayName": "Dropdown"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Input.ChoiceSet",
+      "required": true
+    },
+    "style": {
+      "type": "string",
+      "default": "compact",
+      "required": true
+    },
+    "choices": {
+      "type": "component",
+      "component": "adaptive-card.choice",
+      "repeatable": true,
+      "required": true
+    },
+    "isMultiSelect": {
+      "type": "boolean",
+      "required": false,
+      "default": false
+    },
+    "value": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "placeholder": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

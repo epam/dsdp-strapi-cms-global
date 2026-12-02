@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_blocks_banners",
+  "info": {
+    "displayName": "Banner",
+    "icon": "book"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "text"
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "Link": {
+      "type": "component",
+      "component": "shared.action",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

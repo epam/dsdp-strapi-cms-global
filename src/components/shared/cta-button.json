@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_cta_buttons",
+  "info": {
+    "displayName": "CTA button",
+    "icon": "cursor"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "url": {
+      "type": "string",
+      "required": true,
+      "regexp": "^\\/(?!\\/)\\S*$"
+    }
+  },
+  "config": {}
+}

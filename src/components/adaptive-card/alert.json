@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_adaptive_card_alerts",
+  "info": {
+    "displayName": "Alert"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": "Container",
+      "required": true,
+      "unique": false
+    },
+    "style": {
+      "type": "enumeration",
+      "default": "default",
+      "enum": [
+        "default",
+        "emphasis",
+        "accent",
+        "good",
+        "attention",
+        "warning"
+      ]
+    },
+    "items": {
+      "type": "component",
+      "component": "adaptive-card.text-block",
+      "repeatable": true
+    },
+    "showBorder": {
+      "type": "boolean",
+      "default": true
+    },
+    "roundedCorners": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "config": {}
+}
